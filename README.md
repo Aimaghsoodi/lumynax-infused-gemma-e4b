@@ -4,25 +4,29 @@
 
 This repository documents an early LumynaX experiment. It is no longer maintained, is not recommended for production, and does not represent the current capabilities, architecture, or safety standards of AbteeX AI Labs.
 
-## One controlled path
+## How infusion works
 
-LumynaX is designed as an intelligence layer between human intent and open-source models.
+**LumynaX Core is the core intelligence model.** It governs the inference path and integrates selected open-source models as specialised execution layers.
 
 ```text
-Prompt  →  LumynaX Core  →  Open-source model  →  LumynaX Core  →  Response
+Prompt  →  LumynaX Core  →  Infused model / MoE experts  →  LumynaX Core  →  Response
 ```
 
-The prompt first passes through **LumynaX Core**, where sovereignty controls, context, agentic orchestration, and inference optimisation can be applied. The selected open-source model then performs model-specific generation before the result returns through the LumynaX layer.
+**LumynaX infusion** is the controlled composition of LumynaX Core with a compatible open-source model. Depending on the model family and deployment objective, the integration can operate in two ways:
 
-That system-level integration is what **LumynaX infusion** means. It should not be interpreted as a claim that the underlying model weights were merged or retrained.
+- **Routed infusion** — LumynaX Core directs inference through the selected model without modifying its weights.
+- **MoE infusion** — when required by the architecture, compatible model weights can be composed as specialised experts within a Mixture-of-Experts design.
+
+In both cases, LumynaX Core remains the primary intelligence and orchestration layer, applying sovereignty controls, context, agentic planning, and inference optimisation around model execution. Infusion does not automatically imply a weight merge; each release manifest records the method used by that pack.
 
 ## This release
 
 | | |
 |---|---|
-| **Upstream model** | [`google/gemma-4-E4B-it`](https://huggingface.co/google/gemma-4-E4B-it) |
-| **Role** | Legacy downstream model package |
-| **Weight adaptation** | None — upstream base weights are preserved |
+| **Infused model** | [`google/gemma-4-E4B-it`](https://huggingface.co/google/gemma-4-E4B-it) |
+| **Infusion method** | Routed runtime and identity integration |
+| **Weight composition** | None — this pack preserves the source-model weights |
+| **Role** | Legacy infused-model package |
 | **Runtime** | Transformers multimodal |
 | **Status** | Outdated and retained for research provenance only |
 
