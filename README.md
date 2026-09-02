@@ -1,4 +1,4 @@
-# LumynaX × Gemma E4B
+# LumynaX Infused Gemma E4B Model
 
 > **Legacy release · Outdated research artifact**
 
@@ -26,15 +26,15 @@ In both cases, LumynaX Core remains the primary intelligence and orchestration l
 | **Infused model** | [`google/gemma-4-E4B-it`](https://huggingface.co/google/gemma-4-E4B-it) |
 | **Infusion method** | Routed runtime and identity integration |
 | **Weight composition** | None — this pack preserves the source-model weights |
-| **Role** | Legacy infused-model package |
 | **Runtime** | Transformers multimodal |
+| **Release** | v1 |
 | **Status** | Outdated and retained for research provenance only |
 
-This package predates the current LumynaX Core implementation. Its included identity and runtime wrappers are historical release components, not the complete modern LumynaX pipeline.
+This package predates the current LumynaX Core implementation. Its included identity, runtime, or deployment wrappers are historical release components—not the complete modern LumynaX pipeline.
 
 ## Archive access
 
-The code and artifacts remain available for reproducibility. If you evaluate them, verify [`checksums.sha256`](checksums.sha256), inspect [`release_export_manifest.json`](release_export_manifest.json), and review the upstream Gemma licence in [`LICENSE.txt`](LICENSE.txt).
+The code and artifacts remain available for reproducibility. Before evaluation, verify [`checksums.sha256`](checksums.sha256), inspect [`release_export_manifest.json`](release_export_manifest.json), and review [`LICENSE.txt`](LICENSE.txt).
 
 - [Model card and artifacts on Hugging Face](https://huggingface.co/AbteeXAILab/lumynax-infused-gemma-e4b)
 - [AbteeX AI Labs](https://abteex.com)
